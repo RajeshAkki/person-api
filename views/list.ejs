@@ -1,0 +1,19 @@
+<h2>People List</h2>
+<a href="/person/new">Add Person</a>
+<table border="1">
+<tr><th>Name</th><th>Age</th><th>Gender</th><th>Mobile</th><th>Actions</th></tr>
+<% people.forEach(p => { %>
+<tr>
+<td><%= p.name %></td>
+<td><%= p.age %></td>
+<td><%= p.gender %></td>
+<td><%= p.mobile %></td>
+<td>
+<a href="/person/<%= p._id %>/edit">Edit</a>
+<form method="POST" action="/person/<%= p._id %>?_method=DELETE" style="display:inline">
+<button type="submit">Delete</button>
+</form>
+</td>
+</tr>
+<% }) %>
+</table>
